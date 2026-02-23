@@ -131,6 +131,9 @@
 
             # Command line control of clipboard
             wl-clipboard
+
+            # To sort out
+            antimicrox
         ];
 
         # Importing configurations of other programs

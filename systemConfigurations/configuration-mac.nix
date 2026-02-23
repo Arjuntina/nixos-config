@@ -12,7 +12,7 @@
         # Wifi Stuff (>:((((( ) -- i have to troubleshoot this
         # RN is a LOT of blind copy/paste into chatgpt bc is not working
         nixpkgs.config.permittedInsecurePackages = [
-             "broadcom-sta-6.30.223.271-59-6.12.59"
+             "broadcom-sta-6.30.223.271-59-6.12.62"
              # "mbedtls-2.28.10" # Not sure what this is but I needed to do it to stop system breakage
         ];
         # Enable NetworkManager
