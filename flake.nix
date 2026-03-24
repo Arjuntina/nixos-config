@@ -22,28 +22,6 @@
 			modules = [
 				./systemConfigurations/configuration-mac.nix
 
-                # --- Add this overlay here ---
-                # -- delete it later
-                {
-                    nixpkgs.overlays = [
-                        (final: prev: {
-                         vimPlugins = prev.vimPlugins // {
-                         lualine-nvim = prev.vimUtils.buildVimPlugin {
-                         pname = "lualine.nvim";
-                         version = "unstable";
-                         src = prev.fetchFromGitHub {
-                         owner = "nvim-lualine";
-                         repo = "lualine.nvim";
-                         rev = "HEAD";
-                        # This is the correct hash from your error output:
-                         sha256 = "OpLZH+sL5cj2rcP5/T+jDOnuxd1QWLHCt2RzloffZOA=";
-                         };
-                         };
-                         };
-                         })
-                    ];
-                }
-
 				home-manager.nixosModules.home-manager  {
                     # Whether to use the nix-pkgs options specified in the configuration.nix OR to use a private pkgs instance specified by home manager
                     # Want it to be true bc unites the whole system & prevents an extra evaluation of Nixpkgs 
