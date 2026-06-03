@@ -68,7 +68,8 @@
                 python-pkgs.curl-cffi
             ]))
             # Java
-            # jdk8
+            # should probably look into it but idk don't have time rn - eventually can switch it up
+            jdk8
 
             # Desktop stuff
             ## Notifications
