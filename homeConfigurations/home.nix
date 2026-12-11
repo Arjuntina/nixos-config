@@ -305,6 +305,13 @@
             executable = true;
        };
 
+       home.activation.setPlasmaAnimationSpeed = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+           ${pkgs.kdePackages.kconfig}/bin/kwriteconfig6 \
+           --file "$HOME/.config/kdeglobals" \
+           --group KDE \
+           --key AnimationDurationFactor 0.03
+       '';
+
        # Git (maybe move and organize later)
        programs.git = {
             enable = true;
