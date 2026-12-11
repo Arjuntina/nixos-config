@@ -32,9 +32,6 @@
                     # also keeps the home directory cleaner
 					home-manager.useUserPackages = true;
 					home-manager.users.arjuntina = import ./homeConfigurations/home.nix;
-
-                    # backup to store gtk settings
-                    home-manager.backupFileExtension = "backup";
 				}
 
 			];

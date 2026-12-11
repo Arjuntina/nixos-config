@@ -304,7 +304,9 @@
             source = ./scripts/tmuxSessionLaunch.sh;
             executable = true;
        };
+       
 
+       # small little customization option to speed up animations on kde desktops
        home.activation.setPlasmaAnimationSpeed = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
            ${pkgs.kdePackages.kconfig}/bin/kwriteconfig6 \
            --file "$HOME/.config/kdeglobals" \
