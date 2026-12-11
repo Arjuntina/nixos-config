@@ -68,6 +68,7 @@
 
     (lib.mkIf (config.myGraphics == "nouveau") {
         # Nothing for now bc nouveau is the default I think but hopefully/maybe switch later to customize my experience
+        hardware.graphics.enable = true;
     })
 
     (lib.mkIf (config.myGraphics == "none") {

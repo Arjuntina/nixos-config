@@ -18,10 +18,11 @@
 		# Neovim config!
 		programs.neovim = 
 			let 
-				# Here are some functions that allow configuration strings/files in Lua to be converted to Vimscript (because Nix only allows vimscript)
-				# It makes the rest of the config cleaner
-				convertLua = str: "lua << EOF\n${str}\nEOF\n";	
-				convertLuaFile = file: "lua << EOF\n${builtins.readFile file}\nEOF\n";	
+				# Here are some old functions that allowed configuration strings/files in Lua to be converted to Vimscript (because Nix only used to allow vimscript)
+				# It made the rest of the config cleaner
+                # Am leaving them here in case I ever want to use it again
+				# convertLua = str: "lua << EOF\n${str}\nEOF\n";	
+				# convertLuaFile = file: "lua << EOF\n${builtins.readFile file}\nEOF\n";	
 			
 			in {
 
@@ -29,13 +30,18 @@
 			enable = true;
 			defaultEditor = true;
 
+            # 2 default options clarified here so nix doesn't yell at my when I try and rebuild
+            # Apparently should not matter bc none of my plugins use python or ruby (but even if they did I can always change them in the future)
+            withRuby = false;
+            withPython3 = false;
+
 			# Make the commands `vi`, `vim`, and `vimdiff` automatically launch neovim
 			viAlias = true;
 			vimAlias = true;	
 			vimdiffAlias = true;
 
-			# Read in from the options.lua file so that this configuration file doesn't get too crowded
-			extraLuaConfig = ''
+			# Read in from the subfiles so that this configuration file doesn't get too crowded
+			initLua = ''
 				${builtins.readFile ./generalOptions.lua}
 				${builtins.readFile ./leftGutterStatusColumn.lua}
 				${builtins.readFile ./lsp.lua}
@@ -50,33 +56,30 @@
 				# The config statements here are a bit complex because they interface with the custom colorscheme wrapper
 				{
 					plugin = catppuccin-nvim;
-					config = (if  config.neovim.colorscheme == "catppuccin"
-						then
-							lib.strings.concatStrings [
-								(convertLuaFile ./plugins/colorscheme/catppuccin.lua)
-								(convertLua "vim.cmd.colorscheme \"catppuccin\"")
-							]
-						else 
-							(convertLuaFile ./plugins/colorscheme/catppuccin.lua)
-					);
+                    type = "lua";
+					config = ''
+                                ${builtins.readFile ./plugins/colorscheme/catppuccin.lua}
+                                ${lib.optionalString (config.neovim.colorscheme == "catppuccin") ''
+                                    vim.cmd.colorscheme("catppuccin")
+                                ''}
+                            '';
 				}
 				{
 					plugin = tokyonight-nvim;
-					config = (if  config.neovim.colorscheme == "tokyonight"
-						then
-							lib.strings.concatStrings [
-								(convertLuaFile ./plugins/colorscheme/tokyonight.lua)
-								(convertLua "vim.cmd.colorscheme \"tokyonight\"")
-							]
-						else 
-							(convertLuaFile ./plugins/colorscheme/tokyonight.lua)
-					);
+                    type = "lua";
+                    config = ''
+                                ${builtins.readFile ./plugins/colorscheme/tokyonight.lua}
+                                ${lib.optionalString (config.neovim.colorscheme == "tokyonight") ''
+                                    vim.cmd.colorscheme("tokyonight")
+                                ''}
+                            '';
 				}
 
 				# Telescope
 				{
 					plugin = telescope-nvim;
-					config = convertLuaFile ./plugins/telescope.lua;
+                    type = "lua";
+					config = builtins.readFile ./plugins/telescope.lua;
 				}
 
 				# Tree-sitter
@@ -100,57 +103,67 @@
 						p.tree-sitter-yaml
 						p.tree-sitter-toml
 					]));
-					config = convertLuaFile ./plugins/treesitter.lua;
+                    type = "lua";
+					config = builtins.readFile ./plugins/treesitter.lua;
 				}
                 # Gitsigns (for seeing git changes in the left hand column)
                 {
                     plugin = gitsigns-nvim;
-                    config = convertLuaFile ./plugins/gitsigns.lua;
+                    type = "lua";
+                    config = builtins.readFile ./plugins/gitsigns.lua;
                 }
 				# indent-blankline-nvim - shows a small transparent line wherever I indent in a file
 				{
 					plugin = indent-blankline-nvim;
-					config = convertLuaFile ./plugins/indentBlankline.lua;
+                    type = "lua";
+					config = builtins.readFile ./plugins/indentBlankline.lua;
 				}
                 # Comments - for making comments
                 {
                     plugin = comment-nvim;
-                    config = convertLuaFile ./plugins/comment.lua;
+                    type = "lua";
+                    config = builtins.readFile ./plugins/comment.lua;
                 }
 
 				# Neotree (file explorer)
 				{
 					plugin = neo-tree-nvim;
-					config = convertLuaFile ./plugins/neotree.lua;
+                    type = "lua";
+					config = builtins.readFile ./plugins/neotree.lua;
 				}
 				# Devicons
 				{
 					plugin = nvim-web-devicons;
-					config = convertLuaFile ./plugins/devicons.lua;
+                    type = "lua";
+					config = builtins.readFile ./plugins/devicons.lua;
 				}
 				# Plenary (figure out what it does)
 				{
 					plugin = plenary-nvim;
-					config = convertLuaFile ./plugins/plenary.lua;
+                    type = "lua";
+					config = builtins.readFile ./plugins/plenary.lua;
 				}
 
 				# Lualine
 				{
 					plugin = lualine-nvim;
-					config = convertLuaFile ./plugins/lualine.lua;
+                    type = "lua";
+					config = builtins.readFile ./plugins/lualine.lua;
 				}
 
 				# Whichkey
 				# Let a neovim popup window remind me of my <leader> keybinds
 				{
 				    plugin = which-key-nvim;
-				    config = convertLuaFile ./plugins/whichKey.lua;
+                    type = "lua";
+				    config = builtins.readFile ./plugins/whichKey.lua;
 				}
 
                 # Latex autocomplier 
                 {
                     plugin = vimtex;
-					config = convertLuaFile ./plugins/vimtex.lua;
+                    type = "lua";
+					config = builtins.readFile ./plugins/vimtex.lua;
                 }
 
 				# LSP Stuff

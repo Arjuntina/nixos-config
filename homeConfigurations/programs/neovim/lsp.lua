@@ -3,7 +3,7 @@ require("mason-lspconfig").setup {
 	automatic_installation = false,
 }
 
-local lspconfig = require('lspconfig')
+-- local lspconfig = require('lspconfig') -- this apparently is not necessary
 
 -- local capabilities = require("cmp_nvim_lsp").default_capabilities()     -- this apparently ensures that the LSP suggestions are included in the autocomplete box? I think? -- will set up later (one day)
 
@@ -17,6 +17,7 @@ vim.lsp.config('lua_ls', {
 		}
     },
 })
+vim.lsp.enable('lua_ls')
 -- for C
 vim.lsp.enable('clangd')
 -- for python
@@ -27,7 +28,7 @@ vim.lsp.enable('nixd')
 vim.lsp.enable('jdtls')
 
 vim.keymap.set('n', '<leader>lh', vim.lsp.buf.hover, {desc = "hover"})
-vim.keymap.set('n', '<leader>ld', vim.lsp.buf.hover, {desc = "go to definition"})
+vim.keymap.set('n', '<leader>ld', vim.lsp.buf.definition, {desc = "go to definition"})
 vim.keymap.set('n', '<leader>la', vim.lsp.buf.code_action, {desc = "code actions"})
 
 

@@ -157,10 +157,6 @@
 		virtualisation.virtualbox.guest.enable = true;
 		#virtualisation.virtualbox.guest.dragAndDrop = true;
 
-		# Enables command line control of screen brightness
-		programs.light.enable = true;
-
-
 		# Root user packages & configuration options
 		environment.systemPackages = [ #had to get rid of the with pkgs; line unfortunately :(
 			pkgs.vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.

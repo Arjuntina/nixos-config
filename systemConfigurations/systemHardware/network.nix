@@ -20,7 +20,7 @@
     # For saving WIFI passwords (and others) to the GNOME keyring (can move to main configuration later - but am really only/mainly using for wifi rn)
     services.gnome.gnome-keyring.enable = true;
     # Integrates gnome keyring with the lightdm login manager! -- This setting makes PAM unlock gnome keyring when lightdm is used to login
-    security.pam.services.lightdm.enableGnomeKeyring = true;
+    security.pam.services.ly.enableGnomeKeyring = true;
 
     # Configure network proxy if necessary
     # networking.proxy.default = "http://user:password@proxy:port/";

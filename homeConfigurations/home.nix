@@ -51,6 +51,7 @@
             # file      # for guessing what file type a particular document is
             # For yt-dlp
             ffmpeg_7
+            brightnessctl # Enables command line control of screen brightness -- switched from light to brightnessctl because apparently light is no longer supported in nix 26.05 rippp
 
             # Backend document stuff?
             ## Latex
@@ -135,6 +136,9 @@
 
             # To sort out
             antimicrox
+
+            # for BMC Epic Access
+            citrix-workspace
         ];
 
         # Importing configurations of other programs
@@ -228,7 +232,7 @@
             };
         };
 
-        # To get the brave + chrome icons to work - idk let's see if it odes
+        # To get the brave + chrome icons to work - idk let's see if it does
         home.file.".local/share/icons/hicolor/128x128/apps/brave-browser.png".source = pkgs.brave + "/share/icons/hicolor/128x128/apps/brave-browser.png";
         home.file.".local/share/icons/hicolor/128x128/apps/google-chrome.png".source = pkgs.google-chrome + "/share/icons/hicolor/128x128/apps/google-chrome.png";
 
@@ -255,6 +259,7 @@
             name = "Banana";
             package = pkgs.banana-cursor;
             size = 18;
+            enable = true;
         };
         dconf.settings = {
             "org/gnome/desktop/interface" = {
@@ -262,6 +267,7 @@
             };
         };
 
+        gtk.enable = true;
         gtk.iconTheme.name = "Papirus-Dark";
 
 

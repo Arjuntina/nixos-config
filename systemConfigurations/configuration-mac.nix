@@ -8,13 +8,12 @@
 	];
 
 	config = {
-        
-        # Wifi Stuff (>:((((( ) -- i have to troubleshoot this
-        # RN is a LOT of blind copy/paste into chatgpt bc is not working
-        nixpkgs.config.permittedInsecurePackages = [
-             "broadcom-sta-6.30.223.271-59-6.12.91"
-             # "mbedtls-2.28.10" # Not sure what this is but I needed to do it to stop system breakage
-        ];
+        # Wifi Stuff (>:((((( ) -- bc uses mac wifi driver needs to be marked as "insecure"
+        # I think the statements below will allow all broadcom-sta packages to be insecure and will not break the system any longer
+        nixpkgs.config.allowInsecurePredicate = pkg:
+            builtins.elem (lib.getName pkg) [
+                "broadcom-sta"
+            ];
         # Enable NetworkManager
         networking.networkmanager.enable = true;
         # Devices NetworkManager should ignore (VirtualBox host-only)
@@ -23,6 +22,7 @@
         hardware.enableRedistributableFirmware = true;
         # Load wl driver and ensure module built for the kernel
         boot.kernelModules = [ "wl" ];
+        boot.kernelParams = [ "fsck.repair=preen" ];
         boot.extraModulePackages = with config.boot.kernelPackages; [ broadcom_sta ];
         # Blacklist conflicting open-source Broadcom drivers
         boot.blacklistedKernelModules = [ "b43" "ssb" "bcma" "brcmsmac" "kvm_intel" ];
@@ -193,20 +193,17 @@
 		# Virtual machines? hm hm hm
 		virtualisation.virtualbox.host.enable = true;
 		users.extraGroups.vboxusers.members = ["arjuntina"];
-		virtualisation.virtualbox.guest.enable = true;
+		# Do not include this line -- this is only meant for NixOS being run on a virtual machine! virtualisation.virtualbox.guest.enable = true;
 		#virtualisation.virtualbox.guest.dragAndDrop = true;
 
         # idk anymore is blacklisted above too
         # boot.blacklistedKernelModules = [ "kvm_intel" ]; # Disable kvm virtualization on this intel CPU - this allows virtualbox to use the virtualization features of the CPU
 
-		# Enables command line control of screen brightness
-		programs.light.enable = true;
-
-
 		# Root user packages & configuration options
 		environment.systemPackages = [ #had to get rid of the with pkgs; line unfortunately :(
 			pkgs.vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
 			pkgs.wget
+            pkgs.brightnessctl # Replacement for light that works well with all compositors apparently
 		];
 
 		# Not sure where these should go so they're just chilling here for now
